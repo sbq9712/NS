@@ -88,7 +88,7 @@ def get_abstract(e) -> str:
 OPENALEX_URL = "https://api.openalex.org/works"
 OPENALEX_SELECT = ",".join([
     "id", "doi", "title", "authorships", "is_authors_truncated",
-    "corresponding_author_ids", "corresponding_institution_ids",
+    "corresponding_author_ids",
     "abstract_inverted_index",
 ])
 
@@ -328,7 +328,7 @@ def collect(target: date):
         if trans_err:
             comment.append(trans_err)
         if not abstract:
-            comment.append("RSS及原文均未取得摘要")
+            comment.append("RSS及OpenAlex均未取得摘要")
         if not author:
             comment.append("通讯作者字段留空，未以最后作者代替")
         iso_year, iso_week, _ = dt.isocalendar()
