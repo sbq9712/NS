@@ -10,6 +10,7 @@ import re
 import sys
 import time
 from datetime import date, datetime, timedelta
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -45,22 +46,37 @@ def clean(s: str) -> str:
 
 
 def normalize_doi(value: str) -> str:
-    value = (value or "").strip()
-    value = re.sub(r"^https?://(dx\.)?doi\.org/", "", value, flags=re.I)
-    value = re.sub(r"^doi:\s*", "", value, flags=re.I)
-    return value.strip().rstrip(" .")
+    raw = unescape(str(value or "")).strip()
+    raw = re.sub(
+        r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)",
+        "",
+        raw,
+        flags=re.IGNORECASE,
+    )
+    match = re.search(r"10\.\d{4,9}/[^\s?#<>\"']+", raw, flags=re.IGNORECASE)
+    if not match:
+        return ""
+    doi = match.group(0).rstrip(".,;:")
+    for opening, closing in (("(", ")"), ("[", "]"), ("{", "}")):
+        while doi.endswith(closing) and doi.count(opening) < doi.count(closing):
+            doi = doi[:-1]
+    return doi.casefold()
 
 
 def entry_doi(e) -> str:
-    for key in ("prism_doi", "doi"):
-        if e.get(key):
-            return normalize_doi(str(e.get(key)))
-    for link in e.get("links", []) or []:
-        href = link.get("href", "")
-        if "doi.org/" in href:
-            return normalize_doi(href)
-    m = re.search(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", e.get("link", ""), re.I)
-    return normalize_doi(m.group(0)) if m else ""
+    # Nature/Science RSS may expose DOI in Dublin Core rather than a Prism field.
+    for key in ("doi", "dc_identifier", "prism_doi", "dc:identifier", "id"):
+        value = e.get(key)
+        if isinstance(value, list):
+            for item in value:
+                doi = normalize_doi(str(item))
+                if doi:
+                    return doi
+        elif isinstance(value, str):
+            doi = normalize_doi(value)
+            if doi:
+                return doi
+    return normalize_doi(e.get("link") or "")
 
 
 def entry_date(e):
