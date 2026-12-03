@@ -21,6 +21,10 @@ class CollectorTests(unittest.TestCase):
                          "10.1038/s41586-026-00001-1")
         self.assertEqual(entry_doi({"link": "https://doi.org/10.1038/s41586-026-00001-1"}),
                          "10.1038/s41586-026-00001-1")
+        self.assertEqual(entry_doi({"dc_identifier": "doi:10.1038/s41586-026-00001-1"}),
+                         "10.1038/s41586-026-00001-1")
+        self.assertEqual(entry_doi({"dc:identifier": ["urn:doi:10.1126/science.aeh6251"]}),
+                         "10.1126/science.aeh6251")
 
     def test_clean_collapses_whitespace(self):
         self.assertEqual(clean("A  title\nwith   spaces"), "A title with spaces")
