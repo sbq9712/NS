@@ -1,0 +1,205 @@
+{
+  "description": "50 DOI sample selected from the upstream literature-rss-spider daily CSV outputs dated 2026-10-15 through 2026-12-02. This is a coverage audit sample, not a manually adjudicated gold-standard correctness set.",
+  "items": [
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11319-4"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11486-4"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11346-1"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11260-6"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11392-9"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11355-0"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11343-4"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11340-7"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11357-y"
+    },
+    {
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11329-2"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02158-8"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02173-9"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02167-7"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02170-y"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02165-9"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02155-x"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02171-x"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02174-8"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02172-w"
+    },
+    {
+      "journal": "Nature Energy",
+      "doi": "10.1038/s41560-026-02164-w"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01991-9"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01989-3"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-02000-9"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01978-6"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01987-5"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01946-0"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01953-1"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01964-y"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-02002-7"
+    },
+    {
+      "journal": "Nature Sustainability",
+      "doi": "10.1038/s41893-026-01952-2"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00246-2"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00242-6"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00153-6"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00164-3"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00177-y"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00198-7"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00197-8"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00173-2"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00181-2"
+    },
+    {
+      "journal": "Nature Reviews Clean Technology",
+      "doi": "10.1038/s44359-026-00167-0"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aee7961"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aeh7895"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aed6493"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aek0813"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.adz2675"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aei6252"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aei2041"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aeb1122"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aej3009"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aeh6251"
+    }
+  ]
+}
