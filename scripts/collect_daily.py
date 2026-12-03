@@ -179,7 +179,7 @@ def clean_affiliation(value: str) -> str:
     text = re.sub(r"^the reviewer is at\s+", "", text, flags=re.I)
     text = re.sub(r"\s*\|\s*", "；", text)
     text = re.sub(r"\s+", " ", text)
-    return text.strip(" \\t\\r\\n.,;；:|")
+    return text.strip(" .,;；:|")
 
 
 def extract_last_corresponding_author(work: dict | None) -> dict:
