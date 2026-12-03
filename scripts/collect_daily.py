@@ -285,12 +285,12 @@ def collect(target: date):
     for item in records.values():
         e, journal, doi, dt = item["entry"], item["journal"], item["doi"], item["date"]
         title = clean(e.get("title", ""))
-        url = e.get("link", "")
         abstract = get_abstract(e)
         comment = []
         author, affiliation = "", ""
         try:
             work = fetch_openalex_work(doi)
+            time.sleep(0.12)
             extracted = extract_last_corresponding_author(work)
             author = extracted["author"]
             raw_affiliations = extracted["affiliations"]
@@ -320,8 +320,6 @@ def collect(target: date):
             comment.append("RSS及原文均未取得摘要")
         if not author:
             comment.append("通讯作者字段留空，未以最后作者代替")
-        if method:
-            comment.append(f"提取依据:{method}")
         iso_year, iso_week, _ = dt.isocalendar()
         rows.append({
             "正文": body, "通讯单位": affiliation, "假_通讯单位": "", "通讯作者": author,
