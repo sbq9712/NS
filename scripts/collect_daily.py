@@ -171,6 +171,17 @@ def fetch_openalex_work(doi: str) -> dict | None:
     raise RuntimeError(f"OpenAlex request failed: {type(last_error).__name__ if last_error else 'unknown'}")
 
 
+def clean_affiliation(value: str) -> str:
+    """Remove contact details and URL noise from affiliation text, not institution names."""
+    text = clean(value)
+    text = re.sub(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", "", text, flags=re.I)
+    text = re.sub(r"https?://\S+", "", text, flags=re.I)
+    text = re.sub(r"^the reviewer is at\s+", "", text, flags=re.I)
+    text = re.sub(r"\s*\|\s*", "；", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip(" \\t\\r\\n.,;；:|")
+
+
 def extract_last_corresponding_author(work: dict | None) -> dict:
     """
     Select the last explicitly marked corresponding author in byline order.
@@ -207,20 +218,20 @@ def extract_last_corresponding_author(work: dict | None) -> dict:
                  (author_obj.get("display_name") if isinstance(author_obj, dict) else ""))
 
     affiliations = [
-        clean(value) for value in (selected.get("raw_affiliation_strings") or [])
-        if clean(value)
+        clean_affiliation(value) for value in (selected.get("raw_affiliation_strings") or [])
+        if clean_affiliation(value)
     ]
     if not affiliations:
         affiliations = [
-            clean(item.get("raw_affiliation_string", ""))
+            clean_affiliation(item.get("raw_affiliation_string", ""))
             for item in (selected.get("affiliations") or [])
-            if isinstance(item, dict) and clean(item.get("raw_affiliation_string", ""))
+            if isinstance(item, dict) and clean_affiliation(item.get("raw_affiliation_string", ""))
         ]
     if not affiliations:
         affiliations = [
-            clean(item.get("display_name", ""))
+            clean_affiliation(item.get("display_name", ""))
             for item in (selected.get("institutions") or [])
-            if isinstance(item, dict) and clean(item.get("display_name", ""))
+            if isinstance(item, dict) and clean_affiliation(item.get("display_name", ""))
         ]
 
     return {
