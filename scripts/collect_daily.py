@@ -143,6 +143,13 @@ def get_abstract(entry, journal: str = "") -> str:
     return extract_rss_description_abstract(raw, clean(entry.get("title", "")))
 
 
+OPENALEX_URL = "https://api.openalex.org/works"
+OPENALEX_SELECT = ",".join([
+    "id", "doi", "title", "type", "authorships", "is_authors_truncated",
+    "corresponding_author_ids", "abstract_inverted_index",
+])
+
+
 def reconstruct_abstract(index: dict | None) -> str:
     """Rebuild OpenAlex's abstract inverted index into a readable paragraph."""
     if not isinstance(index, dict) or not index:
