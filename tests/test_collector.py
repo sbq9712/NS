@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 from scripts.backfill_openalex_recent import is_retryable
 from scripts.collect_daily import (
-    FIELDS, clean, entry_doi, extract_last_corresponding_author,
+    FIELDS, clean, clean_affiliation, entry_doi, extract_last_corresponding_author,
     normalize_doi, reconstruct_abstract, fetch_openalex_work,
 )
 
@@ -26,6 +26,12 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(clean("A  title\nwith   spaces"), "A title with spaces")
         self.assertEqual(clean(BeautifulSoup("<p>A <b>bold</b> title</p>", "html.parser")),
                          "A bold title")
+
+    def test_affiliation_cleanup_removes_email_and_url_noise(self):
+        value = clean_affiliation(
+            "Department of Chemistry, Example University. author@example.edu | https://example.edu/profile"
+        )
+        self.assertEqual(value, "Department of Chemistry, Example University")
 
     def test_selects_last_explicit_corresponding_author_in_byline_order(self):
         work = {
