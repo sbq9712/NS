@@ -1,205 +1,205 @@
 {
-  "description": "50 DOI sample selected from the upstream literature-rss-spider daily CSV outputs dated 2026-10-15 through 2026-12-02. This is a coverage audit sample, not a manually adjudicated gold-standard correctness set.",
+  "description": "50 DOI sample from upstream literature-rss-spider daily CSVs, stratified across 2026-09 to 2026-10 (10 papers per target journal). This measures OpenAlex metadata coverage, not manually adjudicated accuracy.",
   "items": [
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11319-4"
+      "doi": "10.1038/s41586-026-11253-5"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11486-4"
+      "doi": "10.1038/s41586-026-11257-1"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11346-1"
+      "doi": "10.1038/s41586-026-11255-3"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11260-6"
+      "doi": "10.1038/s41586-026-11141-y"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11392-9"
+      "doi": "10.1038/s41586-026-11158-3"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11355-0"
+      "doi": "10.1038/s41586-026-11162-7"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11343-4"
+      "doi": "10.1038/s41586-026-11174-3"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11340-7"
+      "doi": "10.1038/s41586-026-11136-9"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11357-y"
+      "doi": "10.1038/s41586-026-11150-x"
     },
     {
       "journal": "Nature",
-      "doi": "10.1038/s41586-026-11329-2"
+      "doi": "10.1038/s41586-026-11167-2"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02158-8"
+      "doi": "10.1038/s41560-026-02142-2"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02173-9"
+      "doi": "10.1038/s41560-026-02128-0"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02167-7"
+      "doi": "10.1038/s41560-026-02086-7"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02170-y"
+      "doi": "10.1038/s41560-026-02135-1"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02165-9"
+      "doi": "10.1038/s41560-026-02120-8"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02155-x"
+      "doi": "10.1038/s41560-026-02132-4"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02171-x"
+      "doi": "10.1038/s41560-026-02127-1"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02174-8"
+      "doi": "10.1038/s41560-026-02133-3"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02172-w"
+      "doi": "10.1038/s41560-026-02138-y"
     },
     {
       "journal": "Nature Energy",
-      "doi": "10.1038/s41560-026-02164-w"
+      "doi": "10.1038/s41560-026-02136-0"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01991-9"
+      "doi": "10.1038/s41893-026-01965-x"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01989-3"
+      "doi": "10.1038/s41893-026-01951-3"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-02000-9"
+      "doi": "10.1038/s41893-026-01971-z"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01978-6"
+      "doi": "10.1038/s41893-026-01939-z"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01987-5"
+      "doi": "10.1038/s41893-026-01942-4"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01946-0"
+      "doi": "10.1038/s41893-026-01937-1"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01953-1"
+      "doi": "10.1038/s41893-026-01941-5"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01964-y"
+      "doi": "10.1038/s41893-026-01936-2"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-02002-7"
+      "doi": "10.1038/s41893-026-01958-w"
     },
     {
       "journal": "Nature Sustainability",
-      "doi": "10.1038/s41893-026-01952-2"
+      "doi": "10.1038/s41893-026-01955-z"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00246-2"
+      "doi": "10.1038/s44359-026-00231-9"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00242-6"
+      "doi": "10.1038/s44359-026-00221-x"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00153-6"
+      "doi": "10.1038/s44359-026-00224-8"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00164-3"
+      "doi": "10.1038/s44359-026-00229-3"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00177-y"
+      "doi": "10.1038/s44359-026-00225-7"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00198-7"
+      "doi": "10.1038/s44359-026-00220-y"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00197-8"
+      "doi": "10.1038/s44359-026-00227-5"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00173-2"
+      "doi": "10.1038/s44359-026-00219-5"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00181-2"
+      "doi": "10.1038/s44359-026-00226-6"
     },
     {
       "journal": "Nature Reviews Clean Technology",
-      "doi": "10.1038/s44359-026-00167-0"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aee7961"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aeh7895"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aed6493"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aek0813"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.adz2675"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aei6252"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aei2041"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aeb1122"
-    },
-    {
-      "journal": "Science",
-      "doi": "10.1126/science.aej3009"
+      "doi": "10.1038/s44359-026-00218-6"
     },
     {
       "journal": "Science",
       "doi": "10.1126/science.aeh6251"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.ael4888"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.ael5669"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.adz4903"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aei2693"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.ael9313"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.adz5323"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aen2358"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aen2355"
+    },
+    {
+      "journal": "Science",
+      "doi": "10.1126/science.aem4081"
     }
   ]
 }
