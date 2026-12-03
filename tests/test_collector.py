@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 from scripts.backfill_openalex_recent import is_retryable
 from scripts.collect_daily import (
-    FIELDS, clean, clean_affiliation, entry_doi, extract_last_corresponding_author,
+    FIELDS, clean, clean_affiliation, entry_doi, extract_last_corresponding_author, get_abstract,
     normalize_doi, reconstruct_abstract, fetch_openalex_work,
 )
 
@@ -30,6 +30,24 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(clean("A  title\nwith   spaces"), "A title with spaces")
         self.assertEqual(clean(BeautifulSoup("<p>A <b>bold</b> title</p>", "html.parser")),
                          "A bold title")
+
+    def test_nature_rss_abstract_discards_citation_boilerplate(self):
+        entry = {
+            "title": "Example paper",
+            "content": [{
+                "value": "<p>Nature 650, 10 (2026); doi:10.1038/example. Published online 1 Dec 2026.</p>"
+                         "<p>This is the actual abstract. It describes the scientific question, "
+                         "the method, the main result and its significance for the field.</p>"
+            }],
+        }
+        self.assertEqual(
+            get_abstract(entry, "Nature"),
+            "This is the actual abstract. It describes the scientific question, the method, the main result and its significance for the field.",
+        )
+
+    def test_science_rss_abstract_is_returned_as_one_paragraph(self):
+        abstract = "This is a sufficiently long scientific abstract with the main finding and experimental evidence."
+        self.assertEqual(get_abstract({"title": "A paper", "summary": abstract}, "Science"), abstract)
 
     def test_affiliation_cleanup_removes_email_and_url_noise(self):
         value = clean_affiliation(
