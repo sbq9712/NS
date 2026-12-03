@@ -22,7 +22,7 @@ class CollectorTests(unittest.TestCase):
                          "10.1038/s41586-026-00001-1")
 
     def test_clean_collapses_whitespace(self):
-        self.assertEqual(clean("A  title\\nwith   spaces"), "A title with spaces")
+        self.assertEqual(clean("A  title\nwith   spaces"), "A title with spaces")
         self.assertEqual(clean(BeautifulSoup("<p>A <b>bold</b> title</p>", "html.parser")),
                          "A bold title")
 
