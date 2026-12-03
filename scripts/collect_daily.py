@@ -97,16 +97,50 @@ def entry_date(e):
     return None
 
 
-def get_abstract(e) -> str:
-    return clean(e.get("summary") or e.get("description") or "")
+def get_entry_description_html(entry) -> str:
+    """Return the richest RSS summary, including content:encoded feeds."""
+    for key in ("summary", "description"):
+        value = entry.get(key) or ""
+        if isinstance(value, str) and value.strip():
+            return value
+    content = entry.get("content") or []
+    if isinstance(content, dict):
+        content = [content]
+    for item in content:
+        value = item.get("value", "") if isinstance(item, dict) else str(item or "")
+        if value.strip():
+            return value
+    return ""
 
 
-OPENALEX_URL = "https://api.openalex.org/works"
-OPENALEX_SELECT = ",".join([
-    "id", "doi", "title", "type", "authorships", "is_authors_truncated",
-    "corresponding_author_ids",
-    "abstract_inverted_index",
-])
+def extract_rss_description_abstract(raw: str, title: str = "") -> str:
+    text = clean(raw)
+    if not text:
+        return ""
+    low = text.lower().strip()
+    if low in {"null", "none", "no abstract", "n/a"}:
+        return ""
+    if title and low == title.strip().lower():
+        return ""
+    if low.startswith("latest articles for ") or low.startswith("recent articles in "):
+        return ""
+    if len(text) < 80:
+        return ""
+    return text
+
+
+def get_abstract(entry, journal: str = "") -> str:
+    raw = get_entry_description_html(entry)
+    if journal.lower().startswith("nature"):
+        # Nature RSS content:encoded often begins with citation/DOI boilerplate.
+        raw = re.sub(
+            r"^\s*<p\b[^>]*>.*?(?:published\s+online|doi\s*:).*?</p>\s*",
+            "",
+            raw,
+            count=1,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+    return extract_rss_description_abstract(raw, clean(entry.get("title", "")))
 
 
 def reconstruct_abstract(index: dict | None) -> str:
@@ -325,7 +359,7 @@ def collect(target: date):
     for item in records.values():
         e, journal, doi, dt = item["entry"], item["journal"], item["doi"], item["date"]
         title = clean(e.get("title", ""))
-        abstract = get_abstract(e)
+        abstract = get_abstract(e, journal)
         comment = []
         author, affiliation = "", ""
         try:
