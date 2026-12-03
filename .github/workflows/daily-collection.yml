@@ -45,6 +45,14 @@ jobs:
           else
             python scripts/collect_daily.py
           fi
+      - name: Retry recent OpenAlex metadata gaps
+        env:
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          ZAI_API_URL: ${{ vars.ZAI_API_URL || 'https://open.bigmodel.cn/api/paas/v4/chat/completions' }}
+          ZAI_MODEL: ${{ vars.ZAI_MODEL || 'glm-5.2' }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+        run: python scripts/backfill_openalex_recent.py --days 7
       - name: Commit daily CSV
         run: |
           git config user.name "github-actions[bot]"
