@@ -1,7 +1,12 @@
 import unittest
+from unittest.mock import Mock, patch
+
 from bs4 import BeautifulSoup
 
-from scripts.collect_daily import FIELDS, entry_doi, parse_jats, clean
+from scripts.collect_daily import (
+    FIELDS, clean, entry_doi, extract_last_corresponding_author,
+    normalize_doi, reconstruct_abstract, fetch_openalex_work,
+)
 
 
 class CollectorTests(unittest.TestCase):
@@ -10,50 +15,88 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(FIELDS[0], "正文")
         self.assertEqual(FIELDS[-1], "Comment")
 
-    def test_doi_normalization_from_feed_link(self):
-        class Entry(dict):
-            pass
-        entry = Entry(link="https://doi.org/10.1038/s41586-026-00001-1")
-        self.assertEqual(entry_doi(entry), "10.1038/s41586-026-00001-1")
+    def test_doi_normalization(self):
+        self.assertEqual(normalize_doi("https://doi.org/10.1038/s41586-026-00001-1"),
+                         "10.1038/s41586-026-00001-1")
+        self.assertEqual(entry_doi({"link": "https://doi.org/10.1038/s41586-026-00001-1"}),
+                         "10.1038/s41586-026-00001-1")
 
-    def test_explicit_jats_corresponding_author_and_affiliation(self):
-        html = """
-        <article>
-          <contrib-group>
-            <contrib contrib-type="author">
-              <name><given-names>Alice</given-names><surname>First</surname></name>
-              <xref ref-type="aff" rid="aff1">1</xref>
-            </contrib>
-            <contrib contrib-type="author" corresp="yes">
-              <name><given-names>Bob</given-names><surname>Last</surname></name>
-              <xref ref-type="aff" rid="aff2">2</xref>
-            </contrib>
-          </contrib-group>
-          <aff id="aff1">First University</aff>
-          <aff id="aff2">Second University</aff>
-        </article>
-        """
-        result, method = parse_jats(BeautifulSoup(html, "xml"))
-        self.assertEqual(result[0], "Bob Last")
-        self.assertEqual(result[1], ["Second University"])
-        self.assertEqual(method, "jats_explicit_corresp")
+    def test_clean_collapses_whitespace(self):
+        self.assertEqual(clean("A  title\\nwith   spaces"), "A title with spaces")
+        self.assertEqual(clean(BeautifulSoup("<p>A <b>bold</b> title</p>", "html.parser")),
+                         "A bold title")
 
-    def test_does_not_assume_last_author_is_corresponding(self):
-        html = """
-        <article>
-          <contrib-group>
-            <contrib contrib-type="author"><name><surname>First</surname></name></contrib>
-            <contrib contrib-type="author"><name><surname>Last</surname></name></contrib>
-          </contrib-group>
-        </article>
-        """
-        result, method = parse_jats(BeautifulSoup(html, "xml"))
-        self.assertIsNone(result)
-        self.assertEqual(method, "")
+    def test_selects_last_explicit_corresponding_author_in_byline_order(self):
+        work = {
+            "authorships": [
+                {"raw_author_name": "Alice First", "author_position": "first",
+                 "is_corresponding": True, "raw_affiliation_strings": ["First University"]},
+                {"raw_author_name": "Bob Middle", "author_position": "middle",
+                 "is_corresponding": False, "raw_affiliation_strings": ["Middle Institute"]},
+                {"raw_author_name": "Carol Corresponding", "author_position": "middle",
+                 "is_corresponding": True, "raw_affiliation_strings": ["Carol University"]},
+                {"raw_author_name": "David Last", "author_position": "last",
+                 "is_corresponding": False, "raw_affiliation_strings": ["Last Lab"]},
+            ]
+        }
+        result = extract_last_corresponding_author(work)
+        self.assertEqual(result["author"], "Carol Corresponding")
+        self.assertEqual(result["affiliations"], ["Carol University"])
+        self.assertEqual(result["author_position"], "middle")
 
-    def test_clean_accepts_tag(self):
-        soup = BeautifulSoup("<aff>Example <italic>Institute</italic></aff>", "xml")
-        self.assertEqual(clean(soup.aff), "Example Institute")
+    def test_uses_corresponding_author_ids_as_explicit_marker(self):
+        work = {
+            "corresponding_author_ids": ["https://openalex.org/A2"],
+            "authorships": [
+                {"raw_author_name": "A", "author": {"id": "https://openalex.org/A1"},
+                 "is_corresponding": False, "raw_affiliation_strings": ["A University"]},
+                {"raw_author_name": "B", "author": {"id": "https://openalex.org/A2"},
+                 "is_corresponding": False, "raw_affiliation_strings": ["B University"]},
+            ]
+        }
+        result = extract_last_corresponding_author(work)
+        self.assertEqual(result["author"], "B")
+        self.assertEqual(result["affiliations"], ["B University"])
+
+    def test_does_not_infer_from_last_author_or_work_level_institutions(self):
+        work = {
+            "corresponding_institution_ids": ["https://openalex.org/I1"],
+            "authorships": [
+                {"raw_author_name": "First", "author_position": "first", "is_corresponding": False},
+                {"raw_author_name": "Last", "author_position": "last", "is_corresponding": False},
+            ]
+        }
+        result = extract_last_corresponding_author(work)
+        self.assertEqual(result["author"], "")
+        self.assertEqual(result["affiliations"], [])
+        self.assertEqual(result["status"], "openalex_no_explicit_corresponding_author")
+
+    def test_uses_raw_affiliation_strings_before_institution_names(self):
+        work = {"authorships": [{
+            "raw_author_name": "Corresponding",
+            "is_corresponding": True,
+            "raw_affiliation_strings": ["Department of Energy, Example University"],
+            "institutions": [{"display_name": "Example University"}],
+        }]}
+        result = extract_last_corresponding_author(work)
+        self.assertEqual(result["affiliations"], ["Department of Energy, Example University"])
+        self.assertEqual(result["affiliation_source"], "raw_affiliation_strings")
+
+    def test_reconstructs_openalex_abstract_inverted_index(self):
+        index = {"Hello": [0], "world": [1], "again": [2]}
+        self.assertEqual(reconstruct_abstract(index), "Hello world again")
+        self.assertEqual(reconstruct_abstract(None), "")
+
+    @patch("scripts.collect_daily.SESSION.get")
+    def test_fetch_openalex_work_uses_doi_filter(self, mock_get):
+        response = Mock()
+        response.status_code = 200
+        response.json.return_value = {"results": [{"doi": "https://doi.org/10.1038/example",
+                                                   "authorships": []}]}
+        mock_get.return_value = response
+        work = fetch_openalex_work("10.1038/example")
+        self.assertEqual(work["doi"], "https://doi.org/10.1038/example")
+        self.assertIn("doi:10.1038/example", mock_get.call_args.kwargs["params"]["filter"])
 
 
 if __name__ == "__main__":
