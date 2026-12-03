@@ -87,7 +87,7 @@ def get_abstract(e) -> str:
 
 OPENALEX_URL = "https://api.openalex.org/works"
 OPENALEX_SELECT = ",".join([
-    "id", "doi", "title", "authorships", "is_authors_truncated",
+    "id", "doi", "title", "type", "authorships", "is_authors_truncated",
     "corresponding_author_ids",
     "abstract_inverted_index",
 ])
@@ -190,6 +190,19 @@ def extract_last_corresponding_author(work: dict | None) -> dict:
     """
     if not isinstance(work, dict):
         return {"author": "", "affiliations": [], "status": "openalex_work_not_found"}
+
+    work_type = str(work.get("type") or "").lower()
+    work_title = str(work.get("title") or "").strip().lower()
+    correction_prefixes = (
+        "author correction:", "publisher correction:", "correction:",
+        "erratum:", "corrigendum:",
+    )
+    if work_type == "erratum" or work_title.startswith(correction_prefixes):
+        return {
+            "author": "",
+            "affiliations": [],
+            "status": "openalex_non_correspondence_item",
+        }
 
     authorships = work.get("authorships") or []
     corresponding_ids = set(work.get("corresponding_author_ids") or [])
@@ -311,6 +324,8 @@ def collect(target: date):
                     comment.append(trans_err)
             elif author:
                 comment.append("OpenAlex 已识别通讯作者，但未提供可关联的单位")
+            elif extracted["status"] == "openalex_non_correspondence_item":
+                comment.append("更正或勘误类条目，不适用通讯作者字段")
             else:
                 comment.append("OpenAlex 未提供明确通讯作者标记；未用最后作者代替")
             comment.append(f"通讯作者数据来源：OpenAlex/{extracted['status']}")
