@@ -3,6 +3,7 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
+from scripts.backfill_openalex_recent import is_retryable
 from scripts.collect_daily import (
     FIELDS, clean, entry_doi, extract_last_corresponding_author,
     normalize_doi, reconstruct_abstract, fetch_openalex_work,
@@ -81,6 +82,12 @@ class CollectorTests(unittest.TestCase):
         result = extract_last_corresponding_author(work)
         self.assertEqual(result["affiliations"], ["Department of Energy, Example University"])
         self.assertEqual(result["affiliation_source"], "raw_affiliation_strings")
+
+
+    def test_openalex_backfill_only_retries_missing_or_incomplete_metadata(self):
+        self.assertTrue(is_retryable({"Comment": "通讯作者数据来源：OpenAlex/openalex_work_not_found"}))
+        self.assertTrue(is_retryable({"Comment": "OpenAlex 已识别通讯作者，但未提供可关联的单位"}))
+        self.assertFalse(is_retryable({"Comment": "通讯作者数据来源：OpenAlex/openalex_no_explicit_corresponding_author"}))
 
     def test_reconstructs_openalex_abstract_inverted_index(self):
         index = {"Hello": [0], "world": [1], "again": [2]}
