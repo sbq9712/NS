@@ -1,0 +1,54 @@
+name: Daily NS journal collection
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # 10:00 Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional China-local publication date (YYYY-MM-DD)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ns-daily-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect previous day
+        env:
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          ZAI_API_URL: ${{ vars.ZAI_API_URL || 'https://open.bigmodel.cn/api/paas/v4/chat/completions' }}
+          ZAI_MODEL: ${{ vars.ZAI_MODEL || 'glm-5.2' }}
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$INPUT_DATE" ]; then
+            python scripts/collect_daily.py --date "$INPUT_DATE"
+          else
+            python scripts/collect_daily.py
+          fi
+      - name: Commit daily CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/daily/*.csv
+          if git diff --cached --quiet; then
+            echo "No CSV changes."
+            exit 0
+          fi
+          git commit -m "data: daily Nature and Science collection"
+          git push
