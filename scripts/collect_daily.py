@@ -37,7 +37,11 @@ TIMEOUT = 30
 
 
 def clean(s: str) -> str:
-    return re.sub(r"\s+", " ", BeautifulSoup(s or "", "html.parser").get_text(" ", strip=True)).strip()
+    if hasattr(s, "get_text"):
+        text = s.get_text(" ", strip=True)
+    else:
+        text = BeautifulSoup(str(s or ""), "html.parser").get_text(" ", strip=True)
+    return re.sub(r"\\s+", " ", text).strip()
 
 
 def normalize_doi(value: str) -> str:
