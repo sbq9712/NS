@@ -118,7 +118,43 @@ def parse_jats(soup: BeautifulSoup):
     return None, ""
 
 
-def parse_html_article(url: str):
+
+def fetch_europe_pmc_jats(doi: str):
+    """Fetch openly available JATS full text from Europe PMC, if deposited."""
+    if not doi:
+        return None
+    try:
+        api = SESSION.get(
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+            params={"query": f'EXT_ID:"{doi}"', "format": "json", "pageSize": 5},
+            timeout=TIMEOUT,
+        )
+        api.raise_for_status()
+        results = api.json().get("resultList", {}).get("result", [])
+        for record in results:
+            pmcid = record.get("pmcid")
+            if not pmcid or str(record.get("isOpenAccess", "")).upper() != "Y":
+                continue
+            xml = SESSION.get(
+                f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML",
+                timeout=TIMEOUT,
+            )
+            if xml.ok and "<article" in xml.text[:5000]:
+                soup = BeautifulSoup(xml.content, "xml")
+                result, method = parse_jats(soup)
+                abstract_node = soup.find(lambda t: t.name and t.name.split(":")[-1] == "abstract")
+                abstract = clean(abstract_node) if abstract_node else ""
+                if result:
+                    return {"corresponding_author": result, "affiliations": result[1],
+                            "method": "europe_pmc_" + method, "abstract": abstract, "published": ""}
+    except Exception as exc:
+        print(f"[WARN] Europe PMC enrichment failed for {doi}: {type(exc).__name__}", file=sys.stderr)
+    return None
+
+def parse_html_article(url: str, doi: str = ""):
+    jats_result = fetch_europe_pmc_jats(doi)
+    if jats_result:
+        return jats_result
     response = SESSION.get(url, timeout=TIMEOUT)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
@@ -220,7 +256,7 @@ def collect(target: date):
         author, affiliation = "", ""
         method = "not_attempted"
         try:
-            enriched = parse_html_article(url)
+            enriched = parse_html_article(url, doi)
             if not abstract:
                 abstract = enriched.get("abstract", "")
             if enriched.get("published"):
