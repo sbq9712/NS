@@ -65,6 +65,22 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(result["author"], "B")
         self.assertEqual(result["affiliations"], ["B University"])
 
+    def test_does_not_treat_author_correction_as_correspondence(self):
+        work = {
+            "type": "erratum",
+            "title": "Author Correction: Example paper",
+            "authorships": [{
+                "raw_author_name": "Last Author",
+                "author_position": "last",
+                "is_corresponding": True,
+                "raw_affiliation_strings": ["Example University"],
+            }],
+        }
+        result = extract_last_corresponding_author(work)
+        self.assertEqual(result["author"], "")
+        self.assertEqual(result["affiliations"], [])
+        self.assertEqual(result["status"], "openalex_non_correspondence_item")
+
     def test_does_not_infer_from_last_author_or_work_level_institutions(self):
         work = {
             "corresponding_institution_ids": ["https://openalex.org/I1"],
