@@ -47,13 +47,13 @@ Optional Actions secret / variable:
 - `ZAI_API_URL` (default: `https://open.bigmodel.cn/api/paas/v4/chat/completions`)
 - `ZAI_MODEL` (default: `glm-5.2`)
 
-The daily workflow runs at 10:00 China Standard Time and processes the previous China-local calendar day. It deduplicates by DOI and commits the CSV to this repository.
+The daily workflow runs at 10:00 China Standard Time and processes the previous China-local calendar day. It deduplicates by DOI, then retries unresolved OpenAlex records and missing affiliations in the most recent seven daily CSVs so records indexed late by OpenAlex can be enriched on a later run. It commits the resulting CSVs to this repository.
 
 ## OpenAlex coverage audit
 
 The repository includes a 50-DOI sample selected from the upstream `literature-rss-spider` daily CSVs (10 per journal). The `OpenAlex corresponding-author audit` workflow checks whether each DOI resolves, whether an explicit corresponding author is marked, and whether that author's affiliation is available. It uploads CSV and JSON coverage reports as a workflow artifact.
 
-The audit sample is a coverage check, not a manually adjudicated gold-standard accuracy set.
+The 50-DOI audit currently found OpenAlex work records for 49/50 items, explicit corresponding-author records for 45/50, and linked affiliations for 43/50. By journal, corresponding-author coverage was Nature 10/10, Nature Energy 8/10, Nature Sustainability 9/10, Nature Reviews Clean Technology 10/10, and Science 8/10. These are coverage figures, not accuracy scores; the sample is not a manually adjudicated gold-standard set. Initial publisher spot-checks confirmed the selected last corresponding author for one Nature Energy paper and one Nature Sustainability paper. Additional manual spot-checks are still needed, especially for Science and records with unusual affiliation strings.
 
 ## Local run
 
