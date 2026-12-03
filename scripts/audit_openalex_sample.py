@@ -9,7 +9,10 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from scripts.collect_daily import fetch_openalex_work, extract_last_corresponding_author, normalize_doi
+try:
+    from .collect_daily import fetch_openalex_work, extract_last_corresponding_author, normalize_doi
+except ImportError:  # Direct execution: python scripts/audit_openalex_sample.py
+    from collect_daily import fetch_openalex_work, extract_last_corresponding_author, normalize_doi
 
 SAMPLE = Path("data/openalex_audit_sample.json")
 OUT = Path("output/audits")
