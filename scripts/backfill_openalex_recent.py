@@ -24,12 +24,16 @@ DAILY_DIR = Path("output/daily")
 
 def is_retryable(row: dict) -> bool:
     comment = row.get("Comment", "")
-    return (
-        "openalex_work_not_found" in comment
-        or "OpenAlex 查询失败" in comment
-        or "OpenAlex 已识别通讯作者，但未提供可关联的单位" in comment
+    retry_markers = (
+        "openalex_work_not_found",
+        "OpenAlex 查询失败",
+        "OpenAlex回补暂不可用",
+        "未提供可关联的单位",
+        "仍未提供关联单位",
+        "translation_skipped_no_ZAI_API_KEY",
+        "translation_failed",
     )
-
+    return any(marker in comment for marker in retry_markers)
 
 def backfill(days: int = 7) -> int:
     today = datetime.now(TZ).date()
