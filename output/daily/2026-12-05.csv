@@ -1,2 +1,2 @@
 ﻿正文,通讯单位,假_通讯单位,通讯作者,DOI,标题,发表日期,大类,小类,具体方向,备注,Week,来源,重点,重点概览,Comment
-,,,,https://doi.org/10.1038/d41586-026-03994-0,OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI,2026-12-05T08:00:00+08:00,,,,,2026-W49,Nature,,,OpenAlex 未提供明确通讯作者标记；未用最后作者代替；通讯作者数据来源：OpenAlex/openalex_work_not_found；translation_failed:HTTPError；通讯作者字段留空，未以最后作者代替
+,,,Davide Castelvecchi,https://doi.org/10.1038/d41586-026-03994-0,OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI,2026-12-05T08:00:00+08:00,,,,,2026-W49,Nature,,,OpenAlex 未提供明确通讯作者标记；未用最后作者代替；通讯作者数据来源：OpenAlex/openalex_corresponding_author_found；translation_failed:HTTPError；通讯作者字段留空，未以最后作者代替；OpenAlex已识别通讯作者，但仍未提供关联单位；OpenAlex回补日期：2026-12-07
